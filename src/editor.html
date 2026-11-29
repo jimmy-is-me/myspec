@@ -1,0 +1,117 @@
+<dialog id="editor" aria-labelledby="editTitle">
+  <form id="editForm">
+    <div class="dialoghead">
+      <h2 id="editTitle">新增物品</h2>
+      <button type="button" class="btn small" data-close="editor">關閉</button>
+    </div>
+    <div class="dialogbody">
+      <div class="formgrid">
+        <div class="full">
+          <label for="itemName">物品名稱 *</label
+          ><input
+            id="itemName"
+            required
+            maxlength="160"
+            placeholder="例如：我的 Apple Watch"
+          />
+        </div>
+        <div>
+          <label for="itemCat">物品分類</label
+          ><select id="itemCat"></select>
+        </div>
+        <div>
+          <label for="itemOwner">使用者／家庭成員</label
+          ><input
+            id="itemOwner"
+            maxlength="100"
+            list="ownerList"
+            placeholder="自己、家人…"
+          /><datalist id="ownerList"></datalist>
+        </div>
+        <div>
+          <label for="itemBrand">品牌</label
+          ><input id="itemBrand" maxlength="120" placeholder="品牌名稱" />
+        </div>
+        <div>
+          <label for="itemModel">完整型號／款式</label
+          ><input id="itemModel" maxlength="160" placeholder="商品標籤或型號" />
+        </div>
+        <div>
+          <label for="itemDate">購買日期</label
+          ><input type="date" id="itemDate" />
+        </div>
+        <div>
+          <label for="itemLink">商品或規格連結</label
+          ><input
+            type="url"
+            id="itemLink"
+            maxlength="2000"
+            placeholder="https://..."
+          />
+        </div>
+        <div class="full">
+          <h3>規格與配件明細</h3>
+          <p class="notice">
+            依分類載入建議欄位，空白欄位不會儲存。可自行新增或刪除。
+          </p>
+          <div id="fields"></div>
+          <button class="btn small" type="button" id="addField">
+            ＋ 自訂規格欄位
+          </button>
+        </div>
+        <div class="full">
+          <label for="itemNote">備註／購買心得</label
+          ><textarea
+            id="itemNote"
+            maxlength="4000"
+            rows="3"
+            placeholder="適合的尺寸、買錯的款式、下次回購注意事項…"
+          ></textarea>
+        </div>
+        <div class="full">
+          <label><input type="checkbox" id="itemFavorite" /> 標記為常用</label>
+        </div>
+      </div>
+    </div>
+    <div class="dialogfoot">
+      <p id="editorError" class="error" role="alert"></p>
+      <button type="button" class="btn" data-close="editor">取消</button
+      ><button type="submit" class="btn primary">儲存物品</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="backupDialog" aria-labelledby="backupTitle">
+  <div class="dialoghead">
+    <h2 id="backupTitle">資料備份與還原</h2>
+    <button class="btn small" data-close="backupDialog">關閉</button>
+  </div>
+  <div class="dialogbody">
+    <h3>匯出資料</h3>
+    <p>Excel 可直接閱讀與編輯；JSON 適合完整備份與還原。</p>
+    <div class="actions">
+      <button class="btn primary" id="exportXlsx">匯出 Excel</button
+      ><button class="btn" id="exportJson">匯出 JSON</button
+      ><button class="btn" id="template">下載 Excel 範本</button>
+    </div>
+    <hr />
+    <h3>匯入資料</h3>
+    <p>支援工具格式的 .xlsx 與 .json，匯入前會預覽，不直接覆蓋。</p>
+    <input
+      id="importFile"
+      type="file"
+      accept=".xlsx,.json"
+      aria-label="選擇備份檔"
+    />
+    <p id="importSummary" role="status"></p>
+    <div id="importPreview" hidden>
+      <div class="preview" id="importList"></div>
+      <label for="importMode">匯入方式</label
+      ><select id="importMode">
+        <option value="merge">合併：相同紀錄 ID 更新，其餘新增</option>
+        <option value="replace">取代：清除目前資料並還原</option></select
+      ><button class="btn primary" id="confirmImport">確認匯入</button>
+    </div>
+    <p class="notice" id="importError" role="alert"></p>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
