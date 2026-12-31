@@ -21,7 +21,7 @@ const esc = (text) =>
       })[char],
   );
 const logo =
-  '<span class="logo" aria-hidden="true"><svg width="22" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M14 1 3 14h8l-1 9L21 9h-8z"/></svg></span><span>MySpec<span class="brand-studio"> Studio</span></span>';
+  '<span class="logo" aria-hidden="true" style="background:transparent!important;padding:0;box-shadow:none"><img src="/wu-lab.svg" alt="" width="38" height="38" style="display:block;width:100%;height:100%;object-fit:contain"></span><span>MySpec<span class="brand-studio"> Studio</span></span>';
 const icons = {
   shoe: "M3 14v-4l5-2 3 5 9 3 1 2v2H3v-6Zm1 3h16m-9-4 2-2m1 4 2-2",
   watch:
@@ -81,7 +81,7 @@ function layout({
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${canonical}">
-  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="/wu-lab.svg">
   <link rel="stylesheet" href="/assets/style.css">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="zh_TW">
